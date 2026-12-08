@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Clean Copy",
+  "version": "1.5.0",
+  "description": "Copy and paste text, links and images with no hidden metadata. Green tick = clean, red cross = not clean.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "scripting",
+    "clipboardWrite",
+    "clipboardRead",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "clean.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clean Copy"
+  },
+  "commands": {
+    "clean-copy": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Clean-copy the selected text (or the image under the cursor)"
+    },
+    "clean-paste": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Paste the clipboard as clean text (no metadata)"
+    }
+  }
+}

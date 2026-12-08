@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Clean WebP Saver – Settings</title>
+<style>
+  body{font:15px/1.5 system-ui,sans-serif;width:380px;margin:0;padding:14px 16px 16px;color:#1f2937}
+  h1{font-size:22px;margin-bottom:4px} .sub{color:#6b7280;margin-top:0}
+  label{display:block;margin:18px 0 4px;font-weight:600}
+  select,input[type=text],input[type=number]{width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+  .row{display:flex;align-items:center;gap:8px;margin:14px 0}.row label{margin:0;font-weight:500}
+  small{color:#6b7280;display:block;margin-top:4px}
+  #status{position:fixed;top:16px;right:16px;background:#15803d;color:#fff;padding:6px 12px;border-radius:8px;opacity:0;transition:opacity .2s}
+  button{font:inherit;padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;cursor:pointer}
+  code{background:#f3f4f6;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<div id="status">Saved ✓</div>
+<h1>⚡ Clean WebP Saver</h1>
+<p class="sub">Right-click any image → <b>Save image as WebP (no metadata)</b>, or hover it and press the shortcut. Changes save automatically.</p>
+
+<label for="quality">Quality</label>
+<select id="quality">
+  <option value="lossless">Lossless – pixel-perfect (largest files)</option>
+  <option value="high">High – 95% (visually identical, much smaller)</option>
+  <option value="balanced">Balanced – 85% (good for fast-loading sites)</option>
+</select>
+
+<div class="row"><input type="checkbox" id="autoPick"><label for="autoPick">Always get the highest-resolution version (checks zoom links, srcset, lazy-load attributes)</label></div>
+
+<label for="maxDim">Max width/height in pixels (0 = keep original size)</label>
+<input type="number" id="maxDim" min="0" step="100">
+
+<label>Save folder (anywhere on your PC)</label>
+<div class="row"><div id="folderInfo" style="flex:1">…</div></div>
+<div class="row"><button id="chooseFolder" type="button">Choose folder…</button><button id="reallow" type="button">Re-allow folder</button><button id="clearFolder" type="button">Use Downloads</button></div>
+<small>Pick once and every image goes straight there, with no dialog. If you never pick one, images go to your Downloads folder.</small>
+
+<label for="subfolder">Extra sub-folder inside it (optional)</label>
+<input type="text" id="subfolder" placeholder="e.g. store-images">
+<small>Leave empty to save directly in the folder above. Browser download settings: <a href="#" id="openDl">open</a>.</small>
+
+<div class="row"><input type="checkbox" id="numbering"><label for="numbering">Number images per page (image1, image2, image3… restarts on every new page)</label></div>
+<label for="numberPrefix">Name before the number</label>
+<input type="text" id="numberPrefix" placeholder="image">
+
+<label for="template">File name template (used only when numbering is off)</label>
+<input type="text" id="template">
+<small>Tokens: <code>{name}</code> <code>{domain}</code> <code>{date}</code> <code>{time}</code> <code>{w}</code> <code>{h}</code></small>
+
+<div class="row"><input type="checkbox" id="askWhere"><label for="askWhere">Ask where to save every time</label></div>
+<small>Leave this OFF. The browser always opens that dialog in the Downloads folder and cannot remember your last folder.</small>
+<div class="row"><input type="checkbox" id="sendCookies"><label for="sendCookies">Retry with my login cookies if a site refuses the download</label></div>
+<div class="row"><input type="checkbox" id="toast"><label for="toast">Show a confirmation message on the page</label></div>
+
+<div class="row" style="margin-top:20px"><div id="shortcutInfo" style="flex:1">Shortcut: …</div><button id="openShortcuts" type="button">Change shortcut</button></div>
+<small>Backup: <b>Alt+Shift+S</b> also works inside the page even if the browser shortcut is blocked.</small>
+<script src="fsstore.js"></script><script src="options.js"></script>
+</body></html>

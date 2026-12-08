@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Clean Copy</title>
+<style>
+ body{width:360px;margin:0;padding:14px 16px 16px;font:14px/1.45 system-ui,sans-serif;color:#1f2937}
+ h1{font-size:18px;margin:0 0 2px} .sub{color:#6b7280;margin:0 0 12px;font-size:12px}
+ button{font:inherit;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;cursor:pointer}
+ button.primary{background:#2563eb;color:#fff;border-color:#2563eb;width:100%;font-weight:600}
+ textarea{width:100%;height:70px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:8px;padding:8px;font:13px/1.4 ui-monospace,monospace}
+ pre{white-space:pre-wrap;word-break:break-all;background:#f3f4f6;border-radius:8px;padding:8px;font-size:12px;max-height:110px;overflow:auto;margin:6px 0}
+ .row{display:flex;align-items:center;gap:8px;margin:7px 0} .row label{margin:0;font-size:13px}
+ .pill{border-radius:10px;padding:9px 12px;margin:0 0 12px;font-weight:600;font-size:13px;color:#fff}
+ .pill.on{background:#15803d}.pill.off{background:#b91c1c}
+ #msg{min-height:18px;font-size:12px;margin:6px 0;color:#15803d} h2{font-size:13px;margin:14px 0 4px}
+ small{color:#6b7280}
+</style></head><body>
+<h1>✂️ Clean Copy</h1>
+<p class="sub">Copy text, links and images with no hidden extras.</p>
+<div id="pill" class="pill">…</div>
+
+<div id="pageStatus" class="pill off">Checking this page…</div>
+<h2 style="margin-top:0">What is on my clipboard right now?</h2>
+<div id="clipPill" class="pill off">Press the button to check</div>
+<pre id="clipInfo"></pre>
+<button id="checkClip" style="width:100%;margin-bottom:12px">Check my clipboard</button>
+<button class="primary" id="cleanClip">Clean what's on my clipboard now</button>
+<div id="msg"></div>
+
+<h2>Inspector: paste text to see what's hidden in it</h2>
+<textarea id="box" placeholder="Paste here…"></textarea>
+<div><small id="rep"></small></div>
+<pre id="preview" hidden></pre>
+<button id="copyClean" hidden>Copy cleaned text</button>
+
+<h2>Options</h2>
+<div class="row"><input type="checkbox" id="invisible"><label for="invisible">Remove hidden / zero-width characters</label></div>
+<div class="row"><input type="checkbox" id="oddSpaces"><label for="oddSpaces">Turn odd spaces into normal spaces</label></div>
+<div class="row"><input type="checkbox" id="stripTracking"><label for="stripTracking">Remove tracking from links (utm, fbclid, redirects…)</label></div>
+<div class="row"><input type="checkbox" id="tidy"><label for="tidy">Tidy whitespace and blank lines</label></div>
+<div class="row"><input type="checkbox" id="aggressive"><label for="aggressive">Also remove text-direction marks <small>(not for Arabic/Hebrew)</small></label></div>
+<div class="row"><input type="checkbox" id="autoCopy"><label for="autoCopy"><b>Make every Ctrl+C plain &amp; clean</b></label></div>
+<div class="row"><input type="checkbox" id="blockHooks"><label for="blockHooks">…and stop sites adding "Read more at…" text</label></div>
+<div class="row"><input type="checkbox" id="cleanPaste"><label for="cleanPaste"><b>Clean text when I paste into text boxes</b></label></div>
+<div class="row"><input type="checkbox" id="warnNormal"><label for="warnNormal">Show a red warning when I copy normally (not clean)</label></div>
+<div class="row"><input type="checkbox" id="toast"><label for="toast">Show a message on the page after copying</label></div>
+<small>Shortcuts: <b>Alt+Shift+C</b> copies the selected text, or the image under your mouse, clean. <b>Alt+Shift+V</b> pastes clean. Change it at <code>brave://extensions/shortcuts</code>.</small>
+<script src="clean.js"></script><script src="popup.js"></script>
+</body></html>
